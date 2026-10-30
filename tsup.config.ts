@@ -10,7 +10,8 @@ export default defineConfig({
   platform: 'node',
   target: 'node20',
   outDir: 'dist',
-  clean: false, // dist/dashboard comes from the vite build
+  // Only the server's own chunks: dist/dashboard comes from the vite build.
+  clean: ['*.js'],
   // The hub and MCP server load lazily, so a hook (run on every tool call) stays light.
   splitting: true,
   noExternal: [/.*/],
