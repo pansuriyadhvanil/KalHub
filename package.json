@@ -22,9 +22,9 @@
     "build:server": "tsup",
     "build:dashboard": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.dashboard.json",
-    "test": "npm run build:server && node --test test/",
+    "test": "npm run build:server && node --test test/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "verify": "npm run typecheck && npm run build && node --test test/ && npm run smoke",
+    "verify": "npm run typecheck && npm run build && node --test test/*.test.mjs && npm run smoke",
     "fixtures": "vite --open /dev/fixtures.html",
     "prepublishOnly": "npm run verify"
   },

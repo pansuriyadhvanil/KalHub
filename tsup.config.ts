@@ -11,7 +11,8 @@ export default defineConfig({
   target: 'node20',
   outDir: 'dist',
   clean: false, // dist/dashboard comes from the vite build
-  splitting: false,
+  // The hub and MCP server load lazily, so a hook (run on every tool call) stays light.
+  splitting: true,
   noExternal: [/.*/],
   // Bundled CJS deps call require(); give ESM output one. The shebang makes it a bin.
   banner: { js: "#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
